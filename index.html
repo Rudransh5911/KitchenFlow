@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="KitchenFlow helps independent kitchens manage their menu, orders and earnings.">
+
+    <title>KitchenFlow | Sign In</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- KitchenFlow Branding -->
+        <header class="brand">
+
+            <img src="assets/logo.webp" alt="KitchenFlow logo">
+
+            <span class="brand-name">
+                KitchenFlow<span class="accent">.</span>
+            </span>
+
+        </header>
+
+
+        <!-- Introduction -->
+        <section class="auth-hero">
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="M3 2v7a4 4 0 0 0 4 4h1" />
+                <path d="M7 2v20" />
+                <path d="M11 2v7a4 4 0 0 1-4 4" />
+                <path d="M21 2c-4 2-6 6-6 10h6" />
+                <path d="M21 2v20" />
+
+            </svg>
+
+            <h1>
+                Good food.<br>
+                Better business.
+            </h1>
+
+            <p>
+                Your menu, orders and earnings.
+                All in one place.
+            </p>
+
+        </section>
+
+
+        <!-- Login Heading -->
+        <section class="auth-heading">
+
+            <h2>Welcome back, Chef.</h2>
+
+            <p>Sign in to your kitchen workspace.</p>
+
+        </section>
+
+
+        <!-- Login Form -->
+        <form id="login-form">
+
+            <!-- Feedback Message -->
+            <p id="login-message" class="form-message hidden" role="status">
+            </p>
+
+
+            <!-- Email -->
+            <div class="form-group">
+
+                <label for="email">Email address</label>
+
+                <input type="email" id="email" name="email" placeholder="chef@example.com" autocomplete="email"
+                    required>
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="password-field">
+
+                    <input type="password" id="password" name="password" placeholder="Enter your password"
+                        autocomplete="current-password" required>
+
+                    <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <path d="M2 12s3.5-7 10-7
+                                     10 7 10 7-3.5 7-10 7
+                                     S2 12 2 12Z" />
+
+                            <circle cx="12" cy="12" r="3" />
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <button type="button" id="forgot-password" class="forgot-password">
+
+                    Forgot password?
+
+                </button>
+
+            </div>
+
+
+            <!-- Submit Button -->
+            <button type="submit" id="login-button" class="btn btn-primary full-width">
+
+                Sign in
+
+            </button>
+
+        </form>
+
+
+        <!-- Registration Link -->
+        <p class="auth-switch">
+
+            New to KitchenFlow?
+
+            <a href="register.html">Sign up</a>
+
+        </p>
+
+
+        <!-- Footer -->
+        <footer class="auth-footer">
+
+            <p>Made for independent kitchens.</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Authentication JavaScript -->
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+
+</html>

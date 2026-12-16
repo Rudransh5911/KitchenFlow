@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Personalize your KitchenFlow workspace by setting up your kitchen.">
+
+    <title>KitchenFlow | Kitchen Setup</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- KitchenFlow Branding -->
+        <header class="brand">
+
+            <img src="assets/logo.webp" alt="KitchenFlow logo">
+
+            <span class="brand-name">
+                KitchenFlow<span class="accent">.</span>
+            </span>
+
+        </header>
+
+
+        <!-- Introduction -->
+        <section class="auth-hero">
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="M3 2v7a4 4 0 0 0 4 4h1" />
+                <path d="M7 2v20" />
+                <path d="M11 2v7a4 4 0 0 1-4 4" />
+                <path d="M21 2c-4 2-6 6-6 10h6" />
+                <path d="M21 2v20" />
+
+            </svg>
+
+            <h1>
+                Good food.<br>
+                Better business.
+            </h1>
+
+            <p>
+                Your menu, orders and earnings.
+                All in one place.
+            </p>
+
+        </section>
+
+
+        <!-- Setup Heading -->
+        <section class="auth-heading">
+
+            <h2>Make it yours.</h2>
+
+            <p>Give your kitchen a name.</p>
+
+        </section>
+
+
+        <!-- Kitchen Illustration -->
+        <div class="setup-illustration">
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="M3 9l2-6h14l2 6" />
+                <path d="M3 9v2a3 3 0 0 0 6 0V9" />
+                <path d="M9 9v2a3 3 0 0 0 6 0V9" />
+                <path d="M15 9v2a3 3 0 0 0 6 0V9" />
+                <path d="M3 9h18" />
+                <path d="M5 14v7h14v-7" />
+                <path d="M10 21v-6h4v6" />
+
+            </svg>
+
+        </div>
+
+
+        <!-- Kitchen Setup Form -->
+        <form id="setup-form">
+
+            <!-- Feedback Message -->
+            <p id="setup-message" class="form-message hidden" role="status">
+            </p>
+
+
+            <!-- Kitchen Name -->
+            <div class="form-group">
+
+                <label for="store-name">
+                    Kitchen name
+                </label>
+
+                <input type="text" id="store-name" name="storeName" placeholder="e.g. The Curry House" maxlength="60"
+                    aria-describedby="store-name-help" required>
+
+                <small id="store-name-help">
+                    This name will appear in your workspace.
+                </small>
+
+            </div>
+
+
+            <!-- Submit Button -->
+            <button type="submit" id="setup-button" class="btn btn-primary full-width">
+
+                Let's get cooking
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+
+                </svg>
+
+            </button>
+
+        </form>
+
+
+        <!-- Footer -->
+        <footer class="auth-footer">
+
+            <p>Made for independent kitchens.</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Kitchen Setup JavaScript -->
+    <script type="module" src="js/setup.js"></script>
+
+</body>
+
+</html>

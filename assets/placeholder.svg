@@ -1,0 +1,43 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 400 300">
+
+    <!-- Background -->
+    <rect width="400"
+          height="300"
+          rx="12"
+          fill="#EAE6DE"/>
+
+    <!-- Circular background -->
+    <circle cx="200"
+            cy="150"
+            r="62"
+            fill="#DEDAD2"/>
+
+    <!-- Plate and cutlery -->
+    <g fill="none"
+       stroke="#817C75"
+       stroke-width="4"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
+        <!-- Plate -->
+        <circle cx="200" cy="150" r="33"/>
+        <circle cx="200" cy="150" r="23"/>
+
+        <!-- Fork -->
+        <path d="M150 115V137
+                 Q150 146 159 146V184
+                 M159 115V146
+                 M168 115V137
+                 Q168 146 159 146"/>
+
+        <!-- Knife -->
+        <path d="M247 115
+                 Q233 129 237 151
+                 H247V184
+                 M247 115V151"/>
+
+    </g>
+
+</svg>

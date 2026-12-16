@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Track your kitchen earnings and review past orders with KitchenFlow.">
+
+    <title>KitchenFlow | History</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Workspace Header -->
+        <header class="workspace-header">
+
+            <div>
+
+                <p class="eyebrow">Your workspace</p>
+
+                <h2 id="workspace-name" class="workspace-name">
+
+                    Your Kitchen
+
+                </h2>
+
+            </div>
+
+            <button type="button" id="profile-button" class="profile-btn" aria-label="Open profile menu"
+                aria-controls="profile-menu" aria-expanded="false">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="M6 13a5 5 0 0 1 1-10
+                             5 5 0 0 1 5-1
+                             5 5 0 0 1 5 1
+                             5 5 0 0 1 1 10" />
+
+                    <path d="M6 13v8h12v-8" />
+                    <path d="M6 17h12" />
+
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- Profile Menu -->
+        <section id="profile-menu" class="profile-menu hidden">
+
+            <h3 id="profile-name">Chef</h3>
+
+            <p id="profile-email" class="muted text-small">
+            </p>
+
+            <hr>
+
+            <button type="button" id="logout-button" class="btn btn-outline full-width">
+
+                Sign out
+
+            </button>
+
+        </section>
+
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <h1>History<span class="accent">.</span></h1>
+
+            <p>Every order tells a story.</p>
+
+        </section>
+
+
+        <!-- Feedback Message -->
+        <p id="history-message" class="form-message hidden" role="status">
+        </p>
+
+
+        <!-- History Layout -->
+        <div class="history-layout">
+
+
+            <!-- Financial Overview -->
+            <section>
+
+                <div class="section-header">
+
+                    <h2>Earnings</h2>
+
+                    <select id="period-select" class="period-select" aria-label="Select earnings period">
+
+                        <option value="today">
+                            Today
+                        </option>
+
+                        <option value="all">
+                            All time
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Revenue Card -->
+                <div class="revenue-card">
+
+                    <div class="flex-between">
+
+                        <p id="revenue-label" class="revenue-label">
+
+                            Today's revenue
+
+                        </p>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="#BBBBBB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <rect x="3" y="5" width="18" height="14" rx="3" />
+
+                            <path d="M21 10h-5a2 2 0 0 0 0 4h5" />
+                            <path d="M16 12h.01" />
+
+                        </svg>
+
+                    </div>
+
+                    <p id="history-revenue" class="revenue-amount">
+
+                        $0.00
+
+                    </p>
+
+                    <hr class="revenue-divider">
+
+                    <div class="revenue-details">
+
+                        <div>
+
+                            <span>Gross profit</span>
+
+                            <strong id="history-profit">
+                                $0.00
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Completed orders</span>
+
+                            <strong id="completed-count">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Production Cost -->
+                <div class="summary-card">
+
+                    <div>
+
+                        <p>Total production cost</p>
+
+                        <strong id="history-cost">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M5 3l3 2 4-2 4 2 3-2v18
+                                 l-3-2-4 2-4-2-3 2z" />
+
+                        <path d="M9 9h6" />
+                        <path d="M9 13h6" />
+                        <path d="M9 17h3" />
+
+                    </svg>
+
+                </div>
+
+            </section>
+
+
+            <!-- Order History Section -->
+            <section>
+
+                <div class="section-header">
+
+                    <h2>Order history</h2>
+
+                    <span id="history-count" class="muted text-small">
+
+                        0 orders
+
+                    </span>
+
+                </div>
+
+
+                <!-- Status Filters -->
+                <div class="filter-bar" aria-label="Filter order history">
+
+                    <button type="button" class="filter-btn active" data-status="all" aria-pressed="true">
+
+                        All
+
+                    </button>
+
+                    <button type="button" class="filter-btn" data-status="completed" aria-pressed="false">
+
+                        Completed
+
+                    </button>
+
+                    <button type="button" class="filter-btn" data-status="cancelled" aria-pressed="false">
+
+                        Cancelled
+
+                    </button>
+
+                </div>
+
+
+                <!-- History Generated by JavaScript -->
+                <div id="history-list">
+                </div>
+
+
+                <!-- Loading State -->
+                <div id="history-loading" class="loading-state">
+
+                    Loading your order history...
+
+                </div>
+
+
+                <!-- Empty History State -->
+                <div id="empty-history" class="empty-state hidden">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M3 12a9 9 0 1 1 3 7" />
+                        <path d="M3 4v8h8" />
+                        <path d="M12 7v5l4 2" />
+
+                    </svg>
+
+                    <h3>No orders to show.</h3>
+
+                    <p>
+                        Completed and cancelled orders
+                        will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Fixed Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+
+
+        <!-- Home -->
+        <a href="dashboard.html" class="nav-item">
+
+            <span class="nav-icon">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="m3 10 9-7 9 7" />
+                    <path d="M5 9v12h14V9" />
+                    <path d="M9 21v-7h6v7" />
+
+                </svg>
+
+            </span>
+
+            <span>Home</span>
+
+        </a>
+
+
+        <!-- Orders -->
+        <a href="orders.html" class="nav-item">
+
+            <span class="nav-icon">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <rect x="5" y="4" width="14" height="17" rx="2" />
+
+                    <rect x="9" y="2" width="6" height="4" rx="1" />
+
+                    <path d="M9 11h6" />
+                    <path d="M9 15h6" />
+
+                </svg>
+
+            </span>
+
+            <span>Orders</span>
+
+        </a>
+
+
+        <!-- Menu -->
+        <a href="menu.html" class="nav-item">
+
+            <span class="nav-icon">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="M4 3v6a3 3 0 0 0 6 0V3" />
+                    <path d="M7 3v18" />
+                    <path d="M20 3c-4 2-6 6-6 10h6" />
+                    <path d="M20 3v18" />
+
+                </svg>
+
+            </span>
+
+            <span>Menu</span>
+
+        </a>
+
+
+        <!-- History -->
+        <a href="history.html" class="nav-item active" aria-current="page">
+
+            <span class="nav-icon">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="M3 12a9 9 0 1 1 3 7" />
+                    <path d="M3 4v8h8" />
+                    <path d="M12 7v5l4 2" />
+
+                </svg>
+
+            </span>
+
+            <span>History</span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- History JavaScript -->
+    <script type="module" src="js/history.js"></script>
+
+</body>
+
+</html>
