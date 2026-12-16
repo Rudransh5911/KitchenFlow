@@ -1,26 +1,42 @@
 
-// Import Firestore database
-import { db } from "./firebase-config.js";
+// Import Firebase configuration
+import { auth, db } from "./firebase-config.js";
 
 // Import Firestore functions
 import {
     collection,
     doc,
+    setDoc,
     getDoc,
     getDocs,
-    setDoc,
     addDoc,
     updateDoc,
-    query,
-    where,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 
 // ========================================
-// USER FUNCTIONS
+// AUTHENTICATED USER
 // ========================================
 
+function getCurrentUserId() {
+
+    const user = auth.currentUser;
+
+    if (!user) {
+
+        throw new Error("User is not authenticated.");
+
+    }
+
+    return user.uid;
+
+}
+
+
+// ========================================
+// USERS
+// ========================================
 
 // Create a new user profile
 export async function createUser(userId, name, email) {
@@ -36,15 +52,17 @@ export async function createUser(userId, name, email) {
 }
 
 
-// Get a user's profile
+// Retrieve a user profile
 export async function getUser(userId) {
 
     const userRef = doc(db, "users", userId);
 
-    const snapshot = await getDoc(userRef);
+    const userSnapshot = await getDoc(userRef);
 
-    if (snapshot.exists()) {
-        return snapshot.data();
+    if (userSnapshot.exists()) {
+
+        return userSnapshot.data();
+
     }
 
     return null;
@@ -52,7 +70,7 @@ export async function getUser(userId) {
 }
 
 
-// Update the user's kitchen name
+// Update kitchen name
 export async function updateStoreName(userId, storeName) {
 
     const userRef = doc(db, "users", userId);
@@ -65,21 +83,20 @@ export async function updateStoreName(userId, storeName) {
 
 
 // ========================================
-// DISH FUNCTIONS
+// DISHES
 // ========================================
 
-
-// Get all dishes belonging to a kitchen
+// Retrieve dishes belonging to a user
 export async function getDishes(storeId) {
 
-    const dishesRef = collection(db, "dishes");
-
-    const dishesQuery = query(
-        dishesRef,
-        where("storeId", "==", storeId)
+    const dishesRef = collection(
+        db,
+        "users",
+        storeId,
+        "dishes"
     );
 
-    const snapshot = await getDocs(dishesQuery);
+    const snapshot = await getDocs(dishesRef);
 
     const dishes = [];
 
@@ -107,10 +124,14 @@ export async function addDish(
     imageUrl = ""
 ) {
 
-    const dishesRef = collection(db, "dishes");
+    const dishesRef = collection(
+        db,
+        "users",
+        storeId,
+        "dishes"
+    );
 
     const dishRef = await addDoc(dishesRef, {
-        storeId: storeId,
         name: name,
         price: price,
         cost: cost,
@@ -131,7 +152,15 @@ export async function updateDish(
     imageUrl = ""
 ) {
 
-    const dishRef = doc(db, "dishes", dishId);
+    const userId = getCurrentUserId();
+
+    const dishRef = doc(
+        db,
+        "users",
+        userId,
+        "dishes",
+        dishId
+    );
 
     await updateDoc(dishRef, {
         name: name,
@@ -144,50 +173,20 @@ export async function updateDish(
 
 
 // ========================================
-// ORDER FUNCTIONS
+// ORDERS
 // ========================================
 
-
-// Create a new order
-export async function createOrder(storeId, items) {
-
-    const ordersRef = collection(db, "orders");
-
-    const orderItems = [];
-
-    for (const item of items) {
-
-        orderItems.push({
-            name: item.name,
-            quantity: item.quantity
-        });
-
-    }
-
-    const orderRef = await addDoc(ordersRef, {
-        storeId: storeId,
-        status: "received",
-        createdAt: serverTimestamp(),
-        completedAt: null,
-        items: orderItems
-    });
-
-    return orderRef.id;
-
-}
-
-
-// Get all orders belonging to a kitchen
+// Retrieve orders belonging to a user
 export async function getOrders(storeId) {
 
-    const ordersRef = collection(db, "orders");
-
-    const ordersQuery = query(
-        ordersRef,
-        where("storeId", "==", storeId)
+    const ordersRef = collection(
+        db,
+        "users",
+        storeId,
+        "orders"
     );
 
-    const snapshot = await getDocs(ordersQuery);
+    const snapshot = await getDocs(ordersRef);
 
     const orders = [];
 
@@ -206,10 +205,51 @@ export async function getOrders(storeId) {
 }
 
 
-// Mark an order as completed
+// Create a new order
+export async function createOrder(storeId, items) {
+
+    const ordersRef = collection(
+        db,
+        "users",
+        storeId,
+        "orders"
+    );
+
+    const orderItems = [];
+
+    for (const item of items) {
+
+        orderItems.push({
+            name: item.name,
+            quantity: item.quantity
+        });
+
+    }
+
+    const orderRef = await addDoc(ordersRef, {
+        status: "received",
+        createdAt: serverTimestamp(),
+        completedAt: null,
+        items: orderItems
+    });
+
+    return orderRef.id;
+
+}
+
+
+// Complete an existing order
 export async function completeOrder(orderId) {
 
-    const orderRef = doc(db, "orders", orderId);
+    const userId = getCurrentUserId();
+
+    const orderRef = doc(
+        db,
+        "users",
+        userId,
+        "orders",
+        orderId
+    );
 
     await updateDoc(orderRef, {
         status: "completed",
@@ -219,10 +259,18 @@ export async function completeOrder(orderId) {
 }
 
 
-// Cancel an active order
+// Cancel an existing order
 export async function cancelOrder(orderId) {
 
-    const orderRef = doc(db, "orders", orderId);
+    const userId = getCurrentUserId();
+
+    const orderRef = doc(
+        db,
+        "users",
+        userId,
+        "orders",
+        orderId
+    );
 
     await updateDoc(orderRef, {
         status: "cancelled",
